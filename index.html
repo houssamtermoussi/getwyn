@@ -10,7 +10,124 @@
     <title>getwyn</title>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div class="relative w-full overflow-hidden selection:bg-accent selection:text-white">
+      <div id="language-switcher" class="fixed top-8 right-8 z-[100] flex items-center">
+        <button
+          type="button"
+          class="group relative flex items-center gap-3 bg-surface/40 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full hover:border-accent/40 transition-all duration-500 overflow-hidden"
+        >
+          <div class="absolute inset-0 bg-accent/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+          <div class="relative flex items-center gap-2">
+            <span data-lang="en" class="language-label text-xs font-bold tracking-tighter transition-colors duration-300">EN</span>
+            <div class="w-px h-3 bg-white/10"></div>
+            <span data-lang="fr" class="language-label text-xs font-bold tracking-tighter transition-colors duration-300">FR</span>
+          </div>
+          <div class="relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-secondary group-hover:text-accent transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 8.177 10.489 10.79 9.083 12.808 9.17 12.879 9.277 12.95 9.388 13.013M13 11c0 4.418-4.03 8-9 8" />
+            </svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="floating-bg-1 fixed top-[10%] left-[5%] w-[40vw] h-[40vw] rounded-full bg-accent/5 blur-[120px] pointer-events-none z-0"></div>
+      <div class="floating-bg-2 fixed bottom-[10%] right-[5%] w-[30vw] h-[30vw] rounded-full bg-accent/5 blur-[100px] pointer-events-none z-0"></div>
+
+      <div class="relative z-10 flex flex-col gap-0">
+        <div class="hero-parallax-wrapper relative z-0">
+          <section class="hero-section relative h-screen flex flex-col justify-center items-center overflow-hidden">
+            <div class="hero-bg absolute inset-0 w-full h-[150%] -top-[25%] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-accent/20 via-background to-background -z-10"></div>
+            <div class="container mx-auto px-6 text-center z-10 flex flex-col items-center -mt-48 md:-mt-80">
+              <div class="hero-logo-parallax flex justify-center mb-0 md:mb-2 z-10 relative">
+                <img src="/logo_getwyn.png" alt="Getwyn Logo" class="hero-logo h-64 md:h-[450px] max-h-[60vh] w-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]" />
+              </div>
+              <h1 class="hero-title text-7xl md:text-9xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white to-secondary mb-[-1.5rem] pb-8 pt-2 -mt-4 md:-mt-8 relative z-20 leading-none" data-i18n="hero.title"></h1>
+              <p class="hero-slogan text-xl md:text-3xl text-white font-light tracking-widest max-w-3xl mx-auto">
+                <span class="text-accent font-bold" data-i18n="hero.tagline.get"></span>
+                <span class="text-accent font-bold"> <span data-i18n="hero.tagline.w"></span></span><span data-i18n="hero.tagline.what"></span>
+                <span class="text-accent font-bold"> <span data-i18n="hero.tagline.y"></span></span><span data-i18n="hero.tagline.you"></span>
+                <span class="text-accent font-bold"> <span data-i18n="hero.tagline.n"></span></span><span data-i18n="hero.tagline.need"></span>
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <div class="relative z-20 bg-background shadow-[0_-50px_100px_rgba(0,0,0,0.9)] -mt-[20vh]">
+          <section class="about-section py-32 md:py-48 px-6 relative z-10">
+            <div class="container mx-auto max-w-5xl">
+              <div class="about-card group bg-surface/40 backdrop-blur-xl p-12 md:p-20 rounded-[40px] border border-white/5 hover:border-accent/40 transition-all duration-700 hover:shadow-[0_20px_80px_rgba(239,68,68,0.1)] relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <h3 class="text-sm uppercase tracking-widest text-secondary mb-12 font-mono group-hover:text-white transition-colors duration-300" data-i18n="about.title"></h3>
+                <div class="space-y-8 text-2xl md:text-4xl font-light leading-[1.4] text-primary">
+                  <p data-i18n-html="about.p1" data-highlights="about.p1_highlights"></p>
+                  <p class="text-secondary/80" data-i18n-html="about.p2" data-highlights="about.p2_highlights"></p>
+                  <p data-i18n-html="about.p3" data-highlights="about.p3_highlights"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="relative z-10 -mt-20 pt-20">
+          <section class="services-section py-32 px-6 relative bg-surface/10">
+            <div class="container mx-auto">
+              <h2 class="text-4xl md:text-5xl font-bold mb-24 text-center" data-i18n="services.title"></h2>
+              <div id="services-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-10"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="relative z-20 bg-background shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+          <section class="process-section py-32 md:py-48 px-6 bg-surface/20">
+            <div class="container mx-auto max-w-5xl">
+              <h2 class="text-4xl md:text-5xl font-bold mb-24 text-center" data-i18n="process.title"></h2>
+              <div class="process-container relative">
+                <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2">
+                  <div class="progress-line absolute top-0 w-full bg-accent origin-top h-full"></div>
+                </div>
+                <div id="process-steps" class="space-y-16 md:space-y-32"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="relative z-10 -mt-20 pt-20">
+          <section class="portfolio-section py-32 md:py-48 px-6 relative">
+            <div class="container mx-auto">
+              <div class="flex flex-col md:flex-row md:items-end justify-between mb-24">
+                <h2 class="text-4xl md:text-5xl font-bold" data-i18n="portfolio.title"></h2>
+                <p class="text-secondary font-light mt-4 md:mt-0 max-w-md text-sm md:text-base" data-i18n="portfolio.subtitle"></p>
+              </div>
+              <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="py-20 border-t border-white/5 bg-surface/20 backdrop-blur-md relative z-10">
+        <div class="container mx-auto px-6">
+          <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-center md:text-left">
+              <h2 class="text-5xl font-bold mb-4">getwyn.</h2>
+              <p class="text-secondary max-w-xs font-light" data-i18n="footer.desc"></p>
+            </div>
+            <div class="flex flex-col md:flex-row gap-8 md:gap-16 text-center md:text-right">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-accent font-bold mb-2" data-i18n="footer.email"></p>
+                <a href="mailto:getwyn.ma@gmail.com" class="text-xl text-white hover:text-accent transition-colors duration-300">getwyn.ma@gmail.com</a>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-accent font-bold mb-2" data-i18n="footer.call"></p>
+                <a href="tel:+1234567890" class="text-xl text-white hover:text-accent transition-colors duration-300">06 61 07 26 77</a>
+              </div>
+            </div>
+          </div>
+          <div class="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-secondary text-xs">
+            <p>&copy; 2026 getwyn. <span data-i18n="footer.rights"></span></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
