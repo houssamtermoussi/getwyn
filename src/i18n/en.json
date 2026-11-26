@@ -1,115 +1,185 @@
 {
-  "common": {
-    "get": "GET",
-    "what": "W",
-    "you": "Y",
-    "need": "N"
+  "meta": {
+    "title": "getwyn — Get what you need",
+    "description": "A development studio. Web, mobile, and desktop software for practices, clinics, offices, and shops."
+  },
+  "nav": {
+    "label": "Primary",
+    "skip": "Skip to content",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "studio": "Studio",
+    "services": "Services",
+    "method": "Method",
+    "work": "Work",
+    "contact": "Contact",
+    "lang": "Language"
   },
   "hero": {
-    "title": "Getwyn.",
-    "tagline": {
-      "get": "GET ",
-      "what": "hat",
-      "you": "ou",
-      "need": "eed",
-      "w": "W",
-      "y": "Y",
-      "n": "N"
-    }
+    "kicker": "Development studio",
+    "titleBefore": "Software shaped around the ",
+    "titleEm": "work",
+    "titleAfter": " you actually do.",
+    "decode": "Get what you need.",
+    "lead": "Getwyn designs web, mobile, and desktop software for practices, clinics, offices, and shops. The tool follows the way you work.",
+    "ctaWork": "See the work",
+    "ctaContact": "Write to us"
   },
-  "about": {
-    "title": "About getwyn.",
-    "p1": "We are a digital development studio focused on building {modern}, clean and {scalable} digital experiences.",
-    "p1_highlights": {
-      "modern": "modern",
-      "scalable": "scalable"
+  "facts": [
+    {
+      "title": "Made to fit",
+      "text": "The work comes first. The screen follows."
     },
-    "p2": "We design and develop custom web, mobile, and desktop solutions customized to each client’s needs. Every project we deliver is crafted with attention to detail, {performance}, and {ux}.",
+    {
+      "title": "Web, mobile, desktop",
+      "text": "The platform depends on where the work happens."
+    },
+    {
+      "title": "After launch",
+      "text": "Guidance first, then support you can still reach."
+    }
+  ],
+  "sectors": [
+    "Medical practice",
+    "Clinic",
+    "Notary office",
+    "Optical shop",
+    "Hearing center",
+    "Claims expertise",
+    "Retail",
+    "Custom software"
+  ],
+  "about": {
+    "title": "The studio",
+    "p1": "We work with people who have a waiting room, a stack of files, and no time for software that misses the point. What we ship has to be {clair} and {solide}.",
+    "p1_highlights": {
+      "clair": "clear",
+      "solide": "solid"
+    },
+    "p2": "Web, mobile, or desktop: we pick the platform for the real use, then sweat the detail, the {performance}, and the {ux}.",
     "p2_highlights": {
       "performance": "performance",
-      "ux": "user experience"
+      "ux": "everyday use"
     },
-    "p3": "Our goal is simple: turn ideas into {products} that are both {beautiful} and {functional}.",
+    "p3": "An idea becomes {products}: {beautiful}, and above all {functional}.",
     "p3_highlights": {
-      "products": "powerful digital products",
-      "beautiful": "beautiful",
-      "functional": "functional"
+      "products": "a tool",
+      "beautiful": "pleasant",
+      "functional": "obvious to use"
     }
   },
   "services": {
-    "title": "Services.",
+    "kicker": "Services",
+    "title": "What we make.",
     "list": [
       {
-        "title": "Web Development",
-        "description": "Modern, fast, and responsive websites built with cutting-edge technologies. From landing pages to complex web applications."
+        "title": "Web development",
+        "description": "Fast sites and applications that read well on a phone and on a large screen. From a presentation page to the tool open all day.",
+        "points": ["Sites and applications", "Dashboards", "Online shops"]
       },
       {
-        "title": "Mobile Applications",
-        "description": "Native and cross-platform mobile apps designed for seamless user experiences on iOS and Android devices."
+        "title": "Mobile applications",
+        "description": "iOS and Android apps for work done on your feet: the front desk, a visit, a round.",
+        "points": ["iOS and Android", "Counter use", "Short paths"]
       },
       {
-        "title": "Desktop / Software",
-        "description": "Robust, scalable desktop applications and custom software solutions tailored to your specific business operations."
+        "title": "Desktop software",
+        "description": "Programs installed on the machine, when the work needs a stable tool outside the browser.",
+        "points": ["Day-to-day operations", "Front-desk stations", "Internal tools"]
       }
     ]
   },
   "process": {
-    "title": "Our Process.",
+    "kicker": "Method",
+    "title": "How a project moves.",
     "steps": [
-      { "title": "Discussion", "desc": "We start by understanding your vision, goals, and technical requirements." },
-      { "title": "Design", "desc": "Crafting wireframes and premium UI/UX designs tailored to your brand identity." },
-      { "title": "Development", "desc": "Building scalable and optimized solutions with modern technologies." },
-      { "title": "Delivery", "desc": "Rigorous testing, deployment, and ongoing support for a flawless launch." },
-      { "title": "Accompagnement", "desc": "Personalized guidance and strategic follow-up to ensure long-term success and growth." },
-      { "title": "Client Support", "desc": "Continuous maintenance, updates, and dedicated support to ensure your product thrives." }
-    ]
-  },
-  "portfolio": {
-    "title": "Selected Works.",
-    "subtitle": "A glimpse into some of our recent projects where design meets scalable architecture.",
-    "projects": [
       {
-        "title": "Medical Practice Management",
-        "desc": "A comprehensive software suite designed to streamline medical practice operations, featuring advanced patient scheduling, electronic health records, and seamless billing integration."
+        "title": "Discussion",
+        "desc": "We start with the work: what is stuck, and what must hold on day one."
       },
       {
-        "title": "Clinic Management",
-        "desc": "An intuitive, state-of-the-art clinic administration platform. Built for high performance, it optimizes daily workflows, from appointment booking to resource allocation."
+        "title": "Design",
+        "desc": "Flows and screens drawn for your use, with a calm interface."
       },
       {
-        "title": "Notary Office Management",
-        "desc": "A highly secure, cloud-based platform tailored for notary offices. It ensures meticulous document tracking, automated compliance checks, and client data protection."
+        "title": "Development",
+        "desc": "Careful build, current technology, a base that can grow."
       },
       {
-        "title": "Commercial Management System",
-        "desc": "A robust enterprise solution providing real-time analytics, inventory tracking, and sales performance metrics. Engineered to scale with growing commercial demands."
+        "title": "Delivery",
+        "desc": "Testing, setup, and a launch without a bad surprise."
       },
       {
-        "title": "Optical Store Management",
-        "desc": "An elegant, all-in-one point of sale and inventory system specifically crafted for optical stores. It seamlessly handles prescription records, stock levels, and customer relationships."
+        "title": "Guidance",
+        "desc": "We stay to adjust, train, and see if the tool holds up in real use."
       },
       {
-        "title": "Hearing Aid Center Management",
-        "desc": "A specialized application designed to elevate the patient experience at hearing aid centers. Features encompass audiology data management, follow-up scheduling, and integrated billing."
-      },
-      {
-        "title": "Claims Expertise Firm Management",
-        "desc": "A dynamic, high-end dashboard empowering insurance experts. It accelerates claims processing, facilitates evidence management, and delivers automated, comprehensive reporting."
-      },
-      {
-        "title": "E-commerce Website",
-        "desc": "A sophisticated, conversion-optimized digital storefront. Delivered with flawless aesthetics and lightning-fast load times, it provides an unparalleled online shopping experience."
-      },
-      {
-        "title": "Custom-Built Application Solutions",
-        "desc": "Bespoke, cutting-edge software architecture crafted to address unique operational challenges. From conceptual design to deployment, we build scalable, future-proof applications."
+        "title": "Support",
+        "desc": "Fixes, changes, and someone to write when something jams."
       }
     ]
   },
+  "portfolio": {
+    "kicker": "Work",
+    "title": "Selected software.",
+    "subtitle": "Practice, clinic, office, and shop tools. The trade changes. The standard does not.",
+    "projects": [
+      {
+        "tag": "Practice",
+        "title": "Medical practice management",
+        "desc": "A suite for the day-to-day of a practice: patient scheduling, records, and billing."
+      },
+      {
+        "tag": "Clinic",
+        "title": "Clinic management",
+        "desc": "Clinic administration, from appointments through to how resources are organized."
+      },
+      {
+        "tag": "Notary",
+        "title": "Notary office management",
+        "desc": "Case and document tracking, with the care an office requires."
+      },
+      {
+        "tag": "Retail",
+        "title": "Commercial management",
+        "desc": "Stock, sales, and a reading of the business, for a company that is growing."
+      },
+      {
+        "tag": "Optical",
+        "title": "Optical store management",
+        "desc": "Checkout, stock, and prescriptions, brought together for the counter."
+      },
+      {
+        "tag": "Hearing",
+        "title": "Hearing center management",
+        "desc": "Audiology files, follow-ups, and scheduling, shaped around the patient visit."
+      },
+      {
+        "tag": "Claims",
+        "title": "Claims firm management",
+        "desc": "Claims, evidence, and reports, so a file moves faster."
+      },
+      {
+        "tag": "Shop",
+        "title": "E-commerce website",
+        "desc": "A clean online shop, built to load quickly and lead to the purchase."
+      },
+      {
+        "tag": "Custom",
+        "title": "Custom applications",
+        "desc": "When nothing on the shelf fits: we start from the problem, not from a template."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Tell us what you need.",
+    "lead": "An email or a call. We answer in French and in English.",
+    "email": "Email",
+    "call": "Call"
+  },
   "footer": {
-    "desc": "Crafting powerful digital products that are both beautiful and functional.",
-    "email": "Email Us",
-    "call": "Call Us",
+    "desc": "Useful software, built to last.",
     "rights": "All rights reserved."
   }
 }

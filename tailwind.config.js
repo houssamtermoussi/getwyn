@@ -7,14 +7,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#0a0a0a',
-        surface: '#171717',
-        primary: '#f3f4f6',
-        secondary: '#9ca3af',
-        accent: '#ef4444', // Red
+        background: '#f3efe6',
+        surface: '#e7e1d6',
+        primary: '#161412',
+        secondary: '#5c564e',
+        accent: '#e10600',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Outfit', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
       }
     },
   },

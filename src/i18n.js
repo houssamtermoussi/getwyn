@@ -7,7 +7,7 @@ const listeners = new Set()
 
 function readLocale() {
   const saved = localStorage.getItem('getwyn-lang')
-  return saved === 'en' || saved === 'fr' ? saved : 'en'
+  return saved === 'en' || saved === 'fr' ? saved : 'fr'
 }
 
 export const i18n = {

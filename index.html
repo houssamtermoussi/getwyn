@@ -1,133 +1,390 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="/logo_getwyn_new.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <title>getwyn</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3efe6" />
+    <meta
+      name="description"
+      content="Studio de développement. Logiciels web, mobiles et de bureau pour les cabinets, cliniques, études et commerces."
+    />
+    <meta property="og:title" content="getwyn — Obtenez ce dont vous avez besoin" />
+    <meta
+      property="og:description"
+      content="Studio de développement. Logiciels web, mobiles et de bureau pour les cabinets, cliniques, études et commerces."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/logo_getwyn_new.png" />
+    <link rel="icon" type="image/png" href="/logo_getwyn_new.png" />
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>getwyn — Obtenez ce dont vous avez besoin</title>
   </head>
   <body>
-    <div class="relative w-full overflow-hidden selection:bg-accent selection:text-white">
-      <div id="language-switcher" class="fixed top-8 right-8 z-[100] flex items-center">
-        <button
-          type="button"
-          class="group relative flex items-center gap-3 bg-surface/40 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full hover:border-accent/40 transition-all duration-500 overflow-hidden"
-        >
-          <div class="absolute inset-0 bg-accent/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-          <div class="relative flex items-center gap-2">
-            <span data-lang="en" class="language-label text-xs font-bold tracking-tighter transition-colors duration-300">EN</span>
-            <div class="w-px h-3 bg-white/10"></div>
-            <span data-lang="fr" class="language-label text-xs font-bold tracking-tighter transition-colors duration-300">FR</span>
+    <a class="skip" href="#studio" data-i18n="nav.skip">Aller au contenu</a>
+
+    <header class="site-header" id="top">
+      <div class="wrap header-bar">
+        <a class="brand" href="#top">
+          <img src="/logo_getwyn_new.png" alt="" width="72" height="74" />
+          <span>getwyn</span>
+        </a>
+
+        <div class="header-tools">
+          <div class="lang" role="group" data-i18n-aria="nav.lang" aria-label="Langue">
+            <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
           </div>
-          <div class="relative">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-secondary group-hover:text-accent transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 8.177 10.489 10.79 9.083 12.808 9.17 12.879 9.277 12.95 9.388 13.013M13 11c0 4.418-4.03 8-9 8" />
-            </svg>
-          </div>
-        </button>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="nav.menu" aria-label="Ouvrir le menu">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
+    </header>
 
-      <div class="floating-bg-1 fixed top-[10%] left-[5%] w-[40vw] h-[40vw] rounded-full bg-accent/5 blur-[120px] pointer-events-none z-0"></div>
-      <div class="floating-bg-2 fixed bottom-[10%] right-[5%] w-[30vw] h-[30vw] rounded-full bg-accent/5 blur-[100px] pointer-events-none z-0"></div>
+    <nav id="site-nav" class="nav-panel" data-i18n-aria="nav.label" aria-label="Navigation principale">
+      <a href="#studio" data-i18n="nav.studio">Studio</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#method" data-i18n="nav.method">Méthode</a>
+      <a href="#work" data-i18n="nav.work">Travaux</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
 
-      <div class="relative z-10 flex flex-col gap-0">
-        <div class="hero-parallax-wrapper relative z-0">
-          <section class="hero-section relative h-screen flex flex-col justify-center items-center overflow-hidden">
-            <div class="hero-bg absolute inset-0 w-full h-[150%] -top-[25%] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-accent/20 via-background to-background -z-10"></div>
-            <div class="container mx-auto px-6 text-center z-10 flex flex-col items-center -mt-48 md:-mt-80">
-              <div class="hero-logo-parallax flex justify-center mb-0 md:mb-2 z-10 relative">
-                <img src="/logo_getwyn.png" alt="Getwyn Logo" class="hero-logo h-64 md:h-[450px] max-h-[60vh] w-auto object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]" />
-              </div>
-              <h1 class="hero-title text-7xl md:text-9xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white to-secondary mb-[-1.5rem] pb-8 pt-2 -mt-4 md:-mt-8 relative z-20 leading-none" data-i18n="hero.title"></h1>
-              <p class="hero-slogan text-xl md:text-3xl text-white font-light tracking-widest max-w-3xl mx-auto">
-                <span class="text-accent font-bold" data-i18n="hero.tagline.get"></span>
-                <span class="text-accent font-bold"> <span data-i18n="hero.tagline.w"></span></span><span data-i18n="hero.tagline.what"></span>
-                <span class="text-accent font-bold"> <span data-i18n="hero.tagline.y"></span></span><span data-i18n="hero.tagline.you"></span>
-                <span class="text-accent font-bold"> <span data-i18n="hero.tagline.n"></span></span><span data-i18n="hero.tagline.need"></span>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-layout">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="kicker rise" style="--d: 40ms" data-i18n="hero.kicker">Studio de développement</p>
+              <h1 id="hero-title" class="hero-title rise" style="--d: 100ms">
+                <span data-i18n="hero.titleBefore">Le logiciel dont votre </span><em data-i18n="hero.titleEm">métier</em><span data-i18n="hero.titleAfter"> a besoin.</span>
+              </h1>
+              <p class="decode rise" style="--d: 160ms" data-i18n="hero.decode">Obtenez ce dont vous avez besoin.</p>
+              <p class="lead rise" style="--d: 200ms" data-i18n="hero.lead">
+                Getwyn conçoit des logiciels web, mobiles et de bureau pour les cabinets, les cliniques, les études et les commerces. L'outil suit votre façon de travailler.
               </p>
-            </div>
-          </section>
-        </div>
-
-        <div class="relative z-20 bg-background shadow-[0_-50px_100px_rgba(0,0,0,0.9)] -mt-[20vh]">
-          <section class="about-section py-32 md:py-48 px-6 relative z-10">
-            <div class="container mx-auto max-w-5xl">
-              <div class="about-card group bg-surface/40 backdrop-blur-xl p-12 md:p-20 rounded-[40px] border border-white/5 hover:border-accent/40 transition-all duration-700 hover:shadow-[0_20px_80px_rgba(239,68,68,0.1)] relative">
-                <div class="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
-                <h3 class="text-sm uppercase tracking-widest text-secondary mb-12 font-mono group-hover:text-white transition-colors duration-300" data-i18n="about.title"></h3>
-                <div class="space-y-8 text-2xl md:text-4xl font-light leading-[1.4] text-primary">
-                  <p data-i18n-html="about.p1" data-highlights="about.p1_highlights"></p>
-                  <p class="text-secondary/80" data-i18n-html="about.p2" data-highlights="about.p2_highlights"></p>
-                  <p data-i18n-html="about.p3" data-highlights="about.p3_highlights"></p>
-                </div>
+              <div class="hero-actions rise" style="--d: 260ms">
+                <a class="btn btn-fill" href="#work" data-i18n="hero.ctaWork">Voir les travaux</a>
+                <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">Écrire</a>
               </div>
             </div>
-          </section>
-        </div>
-
-        <div class="relative z-10 -mt-20 pt-20">
-          <section class="services-section py-32 px-6 relative bg-surface/10">
-            <div class="container mx-auto">
-              <h2 class="text-4xl md:text-5xl font-bold mb-24 text-center" data-i18n="services.title"></h2>
-              <div id="services-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-10"></div>
+            <div class="hero-badge rise" style="--d: 180ms">
+              <img src="/logo_getwyn_new.png" alt="getwyn" width="485" height="502" />
             </div>
-          </section>
-        </div>
+          </div>
 
-        <div class="relative z-20 bg-background shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
-          <section class="process-section py-32 md:py-48 px-6 bg-surface/20">
-            <div class="container mx-auto max-w-5xl">
-              <h2 class="text-4xl md:text-5xl font-bold mb-24 text-center" data-i18n="process.title"></h2>
-              <div class="process-container relative">
-                <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2">
-                  <div class="progress-line absolute top-0 w-full bg-accent origin-top h-full"></div>
-                </div>
-                <div id="process-steps" class="space-y-16 md:space-y-32"></div>
-              </div>
-            </div>
-          </section>
+          <ul class="facts">
+            <li class="rise" style="--d: 80ms">
+              <p class="num">01</p>
+              <p class="fact-title" data-i18n="facts.0.title">Sur mesure</p>
+              <p data-i18n="facts.0.text">Le flux du métier d'abord. L'écran vient après.</p>
+            </li>
+            <li class="rise" style="--d: 140ms">
+              <p class="num">02</p>
+              <p class="fact-title" data-i18n="facts.1.title">Web, mobile, bureau</p>
+              <p data-i18n="facts.1.text">Le support dépend de l'endroit où le travail se fait.</p>
+            </li>
+            <li class="rise" style="--d: 200ms">
+              <p class="num">03</p>
+              <p class="fact-title" data-i18n="facts.2.title">Après la livraison</p>
+              <p data-i18n="facts.2.text">Accompagnement, puis un support qui reste joignable.</p>
+            </li>
+          </ul>
         </div>
+      </section>
 
-        <div class="relative z-10 -mt-20 pt-20">
-          <section class="portfolio-section py-32 md:py-48 px-6 relative">
-            <div class="container mx-auto">
-              <div class="flex flex-col md:flex-row md:items-end justify-between mb-24">
-                <h2 class="text-4xl md:text-5xl font-bold" data-i18n="portfolio.title"></h2>
-                <p class="text-secondary font-light mt-4 md:mt-0 max-w-md text-sm md:text-base" data-i18n="portfolio.subtitle"></p>
-              </div>
-              <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"></div>
-            </div>
-          </section>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item" data-i18n="sectors.0">Cabinet médical</span>
+            <span class="marquee-item" data-i18n="sectors.1">Clinique</span>
+            <span class="marquee-item" data-i18n="sectors.2">Étude notariale</span>
+            <span class="marquee-item" data-i18n="sectors.3">Optique</span>
+            <span class="marquee-item" data-i18n="sectors.4">Centre auditif</span>
+            <span class="marquee-item" data-i18n="sectors.5">Expertise</span>
+            <span class="marquee-item" data-i18n="sectors.6">Commerce</span>
+            <span class="marquee-item" data-i18n="sectors.7">Sur mesure</span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-item" data-i18n="sectors.0">Cabinet médical</span>
+            <span class="marquee-item" data-i18n="sectors.1">Clinique</span>
+            <span class="marquee-item" data-i18n="sectors.2">Étude notariale</span>
+            <span class="marquee-item" data-i18n="sectors.3">Optique</span>
+            <span class="marquee-item" data-i18n="sectors.4">Centre auditif</span>
+            <span class="marquee-item" data-i18n="sectors.5">Expertise</span>
+            <span class="marquee-item" data-i18n="sectors.6">Commerce</span>
+            <span class="marquee-item" data-i18n="sectors.7">Sur mesure</span>
+          </div>
         </div>
       </div>
 
-      <footer class="py-20 border-t border-white/5 bg-surface/20 backdrop-blur-md relative z-10">
-        <div class="container mx-auto px-6">
-          <div class="flex flex-col md:flex-row justify-between items-center gap-10">
-            <div class="text-center md:text-left">
-              <h2 class="text-5xl font-bold mb-4">getwyn.</h2>
-              <p class="text-secondary max-w-xs font-light" data-i18n="footer.desc"></p>
-            </div>
-            <div class="flex flex-col md:flex-row gap-8 md:gap-16 text-center md:text-right">
-              <div>
-                <p class="text-xs uppercase tracking-widest text-accent font-bold mb-2" data-i18n="footer.email"></p>
-                <a href="mailto:getwyn.ma@gmail.com" class="text-xl text-white hover:text-accent transition-colors duration-300">getwyn.ma@gmail.com</a>
-              </div>
-              <div>
-                <p class="text-xs uppercase tracking-widest text-accent font-bold mb-2" data-i18n="footer.call"></p>
-                <a href="tel:+1234567890" class="text-xl text-white hover:text-accent transition-colors duration-300">06 61 07 26 77</a>
-              </div>
-            </div>
-          </div>
-          <div class="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-secondary text-xs">
-            <p>&copy; 2026 getwyn. <span data-i18n="footer.rights"></span></p>
+      <section id="studio" class="section">
+        <div class="wrap about-layout">
+          <h2 class="index-label">
+            <span class="num">01</span>
+            <span data-i18n="about.title">Le studio</span>
+          </h2>
+          <div class="about-copy">
+            <p data-i18n-html="about.p1" data-highlights="about.p1_highlights">
+              On travaille avec des gens qui ont une file d'attente, des dossiers, et peu de patience pour un logiciel à côté de la plaque. Ce qu'on livre doit être <span class="mark">clair</span> et <span class="mark">solide</span>.
+            </p>
+            <p class="is-quiet" data-i18n-html="about.p2" data-highlights="about.p2_highlights">
+              Web, mobile ou bureau : on choisit le support selon l'usage réel, puis on soigne le détail, la <span class="mark">performance</span> et l'<span class="mark">usage</span>.
+            </p>
+            <p data-i18n-html="about.p3" data-highlights="about.p3_highlights">
+              L'idée devient <span class="mark">un outil</span> : <span class="mark">agréable</span>, et surtout <span class="mark">évident à utiliser</span>.
+            </p>
           </div>
         </div>
-      </footer>
-    </div>
+      </section>
+
+      <section id="services" class="section section-tight">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="kicker"><span class="num">02</span> <span data-i18n="services.kicker">Services</span></p>
+            <h2 class="section-title" data-i18n="services.title">Ce qu'on fabrique.</h2>
+          </header>
+          <div class="service-list">
+            <article class="service">
+              <p class="num">01</p>
+              <div>
+                <h3 data-i18n="services.list.0.title">Développement web</h3>
+                <p data-i18n="services.list.0.description">
+                  Sites et applications rapides, lisibles au téléphone comme sur un grand écran. De la page de présentation à l'outil ouvert toute la journée.
+                </p>
+              </div>
+              <ul class="points">
+                <li data-i18n="services.list.0.points.0">Sites et applications</li>
+                <li data-i18n="services.list.0.points.1">Tableaux de bord</li>
+                <li data-i18n="services.list.0.points.2">Boutiques en ligne</li>
+              </ul>
+            </article>
+            <article class="service">
+              <p class="num">02</p>
+              <div>
+                <h3 data-i18n="services.list.1.title">Applications mobiles</h3>
+                <p data-i18n="services.list.1.description">
+                  Applications iOS et Android pour le travail qui se fait debout : accueil, visite, déplacement.
+                </p>
+              </div>
+              <ul class="points">
+                <li data-i18n="services.list.1.points.0">iOS et Android</li>
+                <li data-i18n="services.list.1.points.1">Usage au comptoir</li>
+                <li data-i18n="services.list.1.points.2">Parcours courts</li>
+              </ul>
+            </article>
+            <article class="service">
+              <p class="num">03</p>
+              <div>
+                <h3 data-i18n="services.list.2.title">Logiciels de bureau</h3>
+                <p data-i18n="services.list.2.description">
+                  Programmes installés au poste, quand le métier a besoin d'un outil stable, hors du navigateur.
+                </p>
+              </div>
+              <ul class="points">
+                <li data-i18n="services.list.2.points.0">Gestion quotidienne</li>
+                <li data-i18n="services.list.2.points.1">Postes d'accueil</li>
+                <li data-i18n="services.list.2.points.2">Outils internes</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="method" class="section">
+        <div class="wrap method-layout">
+          <header class="section-head">
+            <p class="kicker"><span class="num">03</span> <span data-i18n="process.kicker">Méthode</span></p>
+            <h2 class="section-title" data-i18n="process.title">Comment un projet avance.</h2>
+          </header>
+          <ol class="steps">
+            <li class="step">
+              <p class="num">01</p>
+              <h3 data-i18n="process.steps.0.title">Discussion</h3>
+              <p data-i18n="process.steps.0.desc">On commence par le métier : ce qui bloque, ce qui doit tenir dès le premier jour.</p>
+            </li>
+            <li class="step">
+              <p class="num">02</p>
+              <h3 data-i18n="process.steps.1.title">Design</h3>
+              <p data-i18n="process.steps.1.desc">Parcours et écrans dessinés pour vos usages, avec une interface calme.</p>
+            </li>
+            <li class="step">
+              <p class="num">03</p>
+              <h3 data-i18n="process.steps.2.title">Développement</h3>
+              <p data-i18n="process.steps.2.desc">Construction soignée, technologies actuelles, une base qui peut grandir.</p>
+            </li>
+            <li class="step">
+              <p class="num">04</p>
+              <h3 data-i18n="process.steps.3.title">Livraison</h3>
+              <p data-i18n="process.steps.3.desc">Essais, mise en place, et un lancement sans mauvaise surprise.</p>
+            </li>
+            <li class="step">
+              <p class="num">05</p>
+              <h3 data-i18n="process.steps.4.title">Accompagnement</h3>
+              <p data-i18n="process.steps.4.desc">On reste le temps d'ajuster, de former, et de voir si l'outil tient dans le réel.</p>
+            </li>
+            <li class="step">
+              <p class="num">06</p>
+              <h3 data-i18n="process.steps.5.title">Support</h3>
+              <p data-i18n="process.steps.5.desc">Corrections, évolutions, et quelqu'un à écrire quand quelque chose coince.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="work" class="section">
+        <div class="wrap">
+          <header class="section-head">
+            <div>
+              <p class="kicker"><span class="num">04</span> <span data-i18n="portfolio.kicker">Travaux</span></p>
+              <h2 class="section-title" data-i18n="portfolio.title">Logiciels choisis.</h2>
+            </div>
+            <p class="lede" data-i18n="portfolio.subtitle">
+              Gestion de cabinet, de clinique, d'étude, de magasin. Le métier change, l'exigence non.
+            </p>
+          </header>
+
+          <div class="work-grid">
+            <article class="work-card is-feature">
+              <div class="work-media">
+                <img src="/projects/medicale.png" alt="" data-i18n-alt="portfolio.projects.0.title" />
+              </div>
+              <div class="work-meta">
+                <p class="work-kicker"><span>01</span><span data-i18n="portfolio.projects.0.tag">Cabinet</span></p>
+                <h3 data-i18n="portfolio.projects.0.title">Gestion de cabinet médical</h3>
+                <p data-i18n="portfolio.projects.0.desc">Suite pour le quotidien d'un cabinet : planning des patients, dossiers et facturation.</p>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-media">
+                <img src="/projects/clinice.png" alt="" data-i18n-alt="portfolio.projects.1.title" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <p class="work-kicker"><span>02</span><span data-i18n="portfolio.projects.1.tag">Clinique</span></p>
+                <h3 data-i18n="portfolio.projects.1.title">Gestion de clinique</h3>
+                <p data-i18n="portfolio.projects.1.desc">Administration d'une clinique, des rendez-vous jusqu'à l'organisation des ressources.</p>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-media">
+                <img src="/projects/notary.png" alt="" data-i18n-alt="portfolio.projects.2.title" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <p class="work-kicker"><span>03</span><span data-i18n="portfolio.projects.2.tag">Notariat</span></p>
+                <h3 data-i18n="portfolio.projects.2.title">Gestion d'étude notariale</h3>
+                <p data-i18n="portfolio.projects.2.desc">Suivi des dossiers et des pièces, avec le soin que demande une étude.</p>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-media">
+                <div class="plate"><span>04</span></div>
+              </div>
+              <div class="work-meta">
+                <p class="work-kicker"><span>04</span><span data-i18n="portfolio.projects.3.tag">Commerce</span></p>
+                <h3 data-i18n="portfolio.projects.3.title">Gestion commerciale</h3>
+                <p data-i18n="portfolio.projects.3.desc">Stocks, ventes et lecture de l'activité, pour une maison qui grandit.</p>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-media">
+                <img src="/projects/optical.png" alt="" data-i18n-alt="portfolio.projects.4.title" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <p class="work-kicker"><span>05</span><span data-i18n="portfolio.projects.4.tag">Optique</span></p>
+                <h3 data-i18n="portfolio.projects.4.title">Gestion de magasin d'optique</h3>
+                <p data-i18n="portfolio.projects.4.desc">Caisse, stock et ordonnances, réunis pour le comptoir d'une optique.</p>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-media">
+                <img src="/projects/oreille.png" alt="" data-i18n-alt="portfolio.projects.5.title" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <p class="work-kicker"><span>06</span><span data-i18n="portfolio.projects.5.tag">Audition</span></p>
+                <h3 data-i18n="portfolio.projects.5.title">Gestion de centre auditif</h3>
+                <p data-i18n="portfolio.projects.5.desc">Dossiers d'audiologie, suivis et planning, pensés pour le parcours patient.</p>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-media">
+                <img src="/projects/expertise.png" alt="" data-i18n-alt="portfolio.projects.6.title" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <p class="work-kicker"><span>07</span><span data-i18n="portfolio.projects.6.tag">Expertise</span></p>
+                <h3 data-i18n="portfolio.projects.6.title">Gestion de cabinet d'expertise</h3>
+                <p data-i18n="portfolio.projects.6.desc">Sinistres, pièces et rapports, pour avancer plus vite sur un dossier.</p>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-media">
+                <img src="/projects/commerce.png" alt="" data-i18n-alt="portfolio.projects.7.title" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <p class="work-kicker"><span>08</span><span data-i18n="portfolio.projects.7.tag">E-commerce</span></p>
+                <h3 data-i18n="portfolio.projects.7.title">Site e-commerce</h3>
+                <p data-i18n="portfolio.projects.7.desc">Une boutique en ligne nette, faite pour charger vite et mener à l'achat.</p>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-media">
+                <div class="plate"><span>09</span></div>
+              </div>
+              <div class="work-meta">
+                <p class="work-kicker"><span>09</span><span data-i18n="portfolio.projects.8.tag">Sur mesure</span></p>
+                <h3 data-i18n="portfolio.projects.8.title">Applications sur mesure</h3>
+                <p data-i18n="portfolio.projects.8.desc">Quand aucun outil du marché ne colle : on part du problème, pas d'un modèle.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <img class="contact-mark" src="/logo_getwyn_new.png" alt="" width="96" height="99" />
+            <p class="kicker"><span class="num">05</span> <span data-i18n="contact.kicker">Contact</span></p>
+            <h2 class="section-title" data-i18n="contact.title">Dites ce qu'il vous faut.</h2>
+            <p class="lead" data-i18n="contact.lead">Un mail ou un appel. On répond en français et en anglais.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:getwyn.ma@gmail.com">
+              <span data-i18n="contact.email">Écrire</span>
+              <strong>getwyn.ma@gmail.com</strong>
+            </a>
+            <a href="tel:+212661072677">
+              <span data-i18n="contact.call">Appeler</span>
+              <strong>06 61 07 26 77</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-bar">
+        <div>
+          <p class="footer-logo">getwyn</p>
+          <p data-i18n="footer.desc">Des logiciels utiles, tenus dans le temps.</p>
+        </div>
+        <p class="footer-legal">© <span id="year">2026</span> getwyn. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+      </div>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

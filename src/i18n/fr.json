@@ -1,115 +1,185 @@
 {
-  "common": {
-    "get": "OBTENEZ",
-    "what": "C",
-    "you": "D",
-    "need": "B"
+  "meta": {
+    "title": "getwyn — Obtenez ce dont vous avez besoin",
+    "description": "Studio de développement. Logiciels web, mobiles et de bureau pour les cabinets, cliniques, études et commerces."
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "skip": "Aller au contenu",
+    "menu": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "studio": "Studio",
+    "services": "Services",
+    "method": "Méthode",
+    "work": "Travaux",
+    "contact": "Contact",
+    "lang": "Langue"
   },
   "hero": {
-    "title": "Getwyn.",
-    "tagline": {
-      "get": "OBTENEZ ",
-      "what": "e dont",
-      "you": "ous avez",
-      "need": "esoin",
-      "w": "C",
-      "y": "V",
-      "n": "B"
-    }
+    "kicker": "Studio de développement",
+    "titleBefore": "Le logiciel dont votre ",
+    "titleEm": "métier",
+    "titleAfter": " a besoin.",
+    "decode": "Obtenez ce dont vous avez besoin.",
+    "lead": "Getwyn conçoit des logiciels web, mobiles et de bureau pour les cabinets, les cliniques, les études et les commerces. L'outil suit votre façon de travailler.",
+    "ctaWork": "Voir les travaux",
+    "ctaContact": "Écrire"
   },
-  "about": {
-    "title": "À propos de getwyn.",
-    "p1": "Nous sommes une société de développement numérique axé sur la création d'expériences numériques {modern}, épurées et {scalable}.",
-    "p1_highlights": {
-      "modern": "modernes",
-      "scalable": "évolutives"
+  "facts": [
+    {
+      "title": "Sur mesure",
+      "text": "Le flux du métier d'abord. L'écran vient après."
     },
-    "p2": "Nous concevons et développons des solutions web, mobiles et de bureau sur mesure, adaptées aux besoins de chaque client. Chaque projet que nous livrons est conçu avec une attention particulière aux détails, à la {performance} et à l' {ux}.",
+    {
+      "title": "Web, mobile, bureau",
+      "text": "Le support dépend de l'endroit où le travail se fait."
+    },
+    {
+      "title": "Après la livraison",
+      "text": "Accompagnement, puis un support qui reste joignable."
+    }
+  ],
+  "sectors": [
+    "Cabinet médical",
+    "Clinique",
+    "Étude notariale",
+    "Optique",
+    "Centre auditif",
+    "Expertise",
+    "Commerce",
+    "Sur mesure"
+  ],
+  "about": {
+    "title": "Le studio",
+    "p1": "On travaille avec des gens qui ont une file d'attente, des dossiers, et peu de patience pour un logiciel à côté de la plaque. Ce qu'on livre doit être {clair} et {solide}.",
+    "p1_highlights": {
+      "clair": "clair",
+      "solide": "solide"
+    },
+    "p2": "Web, mobile ou bureau : on choisit le support selon l'usage réel, puis on soigne le détail, la {performance} et l'{ux}.",
     "p2_highlights": {
       "performance": "performance",
-      "ux": "expérience utilisateur"
+      "ux": "usage"
     },
-    "p3": "Notre objectif est simple : transformer vos idées en {products}, à la fois {beautiful} et {functional}.",
+    "p3": "L'idée devient {products} : {beautiful}, et surtout {functional}.",
     "p3_highlights": {
-      "products": "produits numériques puissants",
-      "beautiful": "beaux",
-      "functional": "fonctionnels"
+      "products": "un outil",
+      "beautiful": "agréable",
+      "functional": "évident à utiliser"
     }
   },
   "services": {
-    "title": "Services.",
+    "kicker": "Services",
+    "title": "Ce qu'on fabrique.",
     "list": [
       {
-        "title": "Développement Web",
-        "description": "Des sites web modernes, rapides et responsifs conçus avec des technologies de pointe. Des pages de destination aux applications web complexes."
+        "title": "Développement web",
+        "description": "Sites et applications rapides, lisibles au téléphone comme sur un grand écran. De la page de présentation à l'outil ouvert toute la journée.",
+        "points": ["Sites et applications", "Tableaux de bord", "Boutiques en ligne"]
       },
       {
-        "title": "Applications Mobiles",
-        "description": "Applications mobiles natives et multiplateformes conçues pour des expériences utilisateur fluides sur les appareils iOS et Android."
+        "title": "Applications mobiles",
+        "description": "Applications iOS et Android pour le travail qui se fait debout : accueil, visite, déplacement.",
+        "points": ["iOS et Android", "Usage au comptoir", "Parcours courts"]
       },
       {
-        "title": "Logiciels / Bureau",
-        "description": "Applications de bureau robustes et évolutives et solutions logicielles personnalisées adaptées à vos opérations commerciales spécifiques."
+        "title": "Logiciels de bureau",
+        "description": "Programmes installés au poste, quand le métier a besoin d'un outil stable, hors du navigateur.",
+        "points": ["Gestion quotidienne", "Postes d'accueil", "Outils internes"]
       }
     ]
   },
   "process": {
-    "title": "Notre Processus.",
+    "kicker": "Méthode",
+    "title": "Comment un projet avance.",
     "steps": [
-      { "title": "Discussion", "desc": "Nous commençons par comprendre votre vision, vos objectifs et vos exigences techniques." },
-      { "title": "Design", "desc": "Création de maquettes et de designs UI/UX premium adaptés à l'identité de votre entreprise." },
-      { "title": "Développement", "desc": "Construction de solutions évolutives et optimisées avec des technologies modernes." },
-      { "title": "Livraison", "desc": "Tests rigoureux, déploiement et support continu pour un lancement impeccable." },
-      { "title": "Accompagnement", "desc": "Conseils personnalisés et suivi stratégique pour assurer un succès et une croissance à long terme." },
-      { "title": "Support Client", "desc": "Maintenance continue, mises à jour et support dédié pour que votre produit prospère." }
-    ]
-  },
-  "portfolio": {
-    "title": "Projets Sélectionnés.",
-    "subtitle": "Un aperçu de certains de nos projets récents où le design rencontre une architecture évolutive.",
-    "projects": [
       {
-        "title": "Gestion de Cabinet Médical",
-        "desc": "Une suite logicielle complète conçue pour simplifier les opérations des cabinets médicaux, avec une planification avancée des patients et une facturation fluide."
+        "title": "Discussion",
+        "desc": "On commence par le métier : ce qui bloque, ce qui doit tenir dès le premier jour."
       },
       {
-        "title": "Gestion de Clinique",
-        "desc": "Une plateforme d'administration de clinique intuitive et de pointe. Conçue pour la haute performance, elle optimise les flux de travail quotidiens."
+        "title": "Design",
+        "desc": "Parcours et écrans dessinés pour vos usages, avec une interface calme."
       },
       {
-        "title": "Gestion d'Étude Notariale",
-        "desc": "Une plateforme cloud hautement sécurisée pour les études notariales. Elle assure un suivi méticuleux des documents et la protection des données clients."
+        "title": "Développement",
+        "desc": "Construction soignée, technologies actuelles, une base qui peut grandir."
       },
       {
-        "title": "Système de Gestion Commerciale",
-        "desc": "Une solution d'entreprise robuste offrant des analyses en temps réel, un suivi des stocks et des mesures de performance des ventes."
+        "title": "Livraison",
+        "desc": "Essais, mise en place, et un lancement sans mauvaise surprise."
       },
       {
-        "title": "Gestion de Magasin d'Optique",
-        "desc": "Un système de point de vente et d'inventaire tout-en-un élégant pour les magasins d'optique. Il gère les dossiers de prescription et les stocks."
+        "title": "Accompagnement",
+        "desc": "On reste le temps d'ajuster, de former, et de voir si l'outil tient dans le réel."
       },
       {
-        "title": "Gestion de Centre Auditif",
-        "desc": "Une application spécialisée conçue pour améliorer l'expérience des patients dans les centres auditifs. Gestion des données d'audiologie et planification."
-      },
-      {
-        "title": "Gestion de Cabinet d'Expertise",
-        "desc": "Un tableau de bord dynamique pour les experts en assurance. Il accélère le traitement des sinistres et facilite la gestion des preuves."
-      },
-      {
-        "title": "Site E-commerce",
-        "desc": "Une boutique numérique sophistiquée optimisée pour la conversion. Esthétique impeccable et temps de chargement ultra-rapides."
-      },
-      {
-        "title": "Solutions Applicatives Sur Mesure",
-        "desc": "Architecture logicielle de pointe conçue pour relever des défis opérationnels uniques. Des applications évolutives et pérennes."
+        "title": "Support",
+        "desc": "Corrections, évolutions, et quelqu'un à écrire quand quelque chose coince."
       }
     ]
   },
+  "portfolio": {
+    "kicker": "Travaux",
+    "title": "Logiciels choisis.",
+    "subtitle": "Gestion de cabinet, de clinique, d'étude, de magasin. Le métier change, l'exigence non.",
+    "projects": [
+      {
+        "tag": "Cabinet",
+        "title": "Gestion de cabinet médical",
+        "desc": "Suite pour le quotidien d'un cabinet : planning des patients, dossiers et facturation."
+      },
+      {
+        "tag": "Clinique",
+        "title": "Gestion de clinique",
+        "desc": "Administration d'une clinique, des rendez-vous jusqu'à l'organisation des ressources."
+      },
+      {
+        "tag": "Notariat",
+        "title": "Gestion d'étude notariale",
+        "desc": "Suivi des dossiers et des pièces, avec le soin que demande une étude."
+      },
+      {
+        "tag": "Commerce",
+        "title": "Gestion commerciale",
+        "desc": "Stocks, ventes et lecture de l'activité, pour une maison qui grandit."
+      },
+      {
+        "tag": "Optique",
+        "title": "Gestion de magasin d'optique",
+        "desc": "Caisse, stock et ordonnances, réunis pour le comptoir d'une optique."
+      },
+      {
+        "tag": "Audition",
+        "title": "Gestion de centre auditif",
+        "desc": "Dossiers d'audiologie, suivis et planning, pensés pour le parcours patient."
+      },
+      {
+        "tag": "Expertise",
+        "title": "Gestion de cabinet d'expertise",
+        "desc": "Sinistres, pièces et rapports, pour avancer plus vite sur un dossier."
+      },
+      {
+        "tag": "E-commerce",
+        "title": "Site e-commerce",
+        "desc": "Une boutique en ligne nette, faite pour charger vite et mener à l'achat."
+      },
+      {
+        "tag": "Sur mesure",
+        "title": "Applications sur mesure",
+        "desc": "Quand aucun outil du marché ne colle : on part du problème, pas d'un modèle."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Dites ce qu'il vous faut.",
+    "lead": "Un mail ou un appel. On répond en français et en anglais.",
+    "email": "Écrire",
+    "call": "Appeler"
+  },
   "footer": {
-    "desc": "Créer des produits numériques puissants qui sont à la fois beaux et fonctionnels.",
-    "email": "Écrivez-nous",
-    "call": "Appelez-nous",
+    "desc": "Des logiciels utiles, tenus dans le temps.",
     "rights": "Tous droits réservés."
   }
 }
