@@ -512,47 +512,46 @@ a {
 
 .work-grid {
   display: grid;
-  gap: 2.75rem 1.4rem;
+  gap: 0.85rem;
 }
 
-.work-media {
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
   overflow: hidden;
+  padding: 1.25rem 1.25rem 1.2rem;
+  border-top: 3px solid var(--accent);
   background: var(--paper-2);
 }
 
-.work-media img,
-.plate {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.work-card:hover img {
-  transform: scale(1.035);
-}
-
-.work-media img {
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.plate {
-  display: flex;
-  align-items: flex-end;
-  padding: 1.2rem;
-  background:
-    linear-gradient(var(--accent), var(--accent)) 0 0 / 100% 4px no-repeat,
-    #141311;
-  color: #f4f0e8;
-}
-
-.plate span {
+.work-ghost {
+  position: absolute;
+  right: 0.55rem;
+  bottom: -0.45rem;
   font-family: var(--serif);
-  font-size: clamp(3.5rem, 6vw, 5rem);
+  font-size: 6.5rem;
   line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(22, 20, 18, 0.16);
+  pointer-events: none;
+  user-select: none;
 }
 
-.work-meta {
-  padding-top: 0.95rem;
+.work-kicker,
+.work-card h3,
+.work-card > p,
+.work-card .points {
+  position: relative;
+  z-index: 1;
+}
+
+.work-card > .work-ghost {
+  position: absolute;
+  z-index: 0;
+  color: transparent;
 }
 
 .work-kicker {
@@ -564,19 +563,59 @@ a {
   text-transform: uppercase;
 }
 
-.work-meta h3 {
-  margin-top: 0.35rem;
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 2vw, 2rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+.work-kicker span:first-child {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
-.work-meta p:last-child {
-  margin-top: 0.45rem;
+.work-card h3 {
+  margin-top: 1.15rem;
+  max-width: 14ch;
+  font-family: var(--serif);
+  font-size: clamp(1.85rem, 2.2vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.work-card > p {
+  margin-top: 0.75rem;
   color: var(--muted);
-  max-width: 40rem;
+}
+
+.work-card .points {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  gap: 0.28rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card {
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  .work-card:hover {
+    background: #141311;
+    color: #f4f0e8;
+  }
+
+  .work-card:hover .work-kicker,
+  .work-card:hover > p {
+    color: #c8bfb4;
+  }
+
+  .work-card:hover .work-kicker span:first-child,
+  .work-card:hover .points li::before {
+    color: #ff4d42;
+  }
+
+  .work-card:hover .points li {
+    color: #f4f0e8;
+  }
+
+  .work-card:hover .work-ghost {
+    -webkit-text-stroke-color: rgba(244, 240, 232, 0.22);
+  }
 }
 
 .contact {
@@ -764,18 +803,16 @@ a {
     grid-template-columns: 1fr 1fr;
   }
 
-  .is-feature {
-    grid-column: 1 / -1;
-  }
-
-  .is-feature .work-media img {
-    aspect-ratio: 2.15 / 1;
-  }
-
   .footer-bar {
     flex-direction: row;
     justify-content: space-between;
     align-items: end;
+  }
+}
+
+@media (min-width: 1100px) {
+  .work-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -827,7 +864,7 @@ a {
   }
 
   .marquee-track,
-  .work-media img,
+  .work-card,
   .nav-panel,
   .menu-btn span {
     animation: none;

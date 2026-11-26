@@ -126,47 +126,56 @@
       {
         "tag": "Cabinet",
         "title": "Gestion de cabinet médical",
-        "desc": "Suite pour le quotidien d'un cabinet : planning des patients, dossiers et facturation."
+        "desc": "Suite pour le quotidien d'un cabinet : planning des patients, dossiers et facturation.",
+        "points": ["Planning", "Dossiers", "Facturation"]
       },
       {
         "tag": "Clinique",
         "title": "Gestion de clinique",
-        "desc": "Administration d'une clinique, des rendez-vous jusqu'à l'organisation des ressources."
+        "desc": "Administration d'une clinique, des rendez-vous jusqu'à l'organisation des ressources.",
+        "points": ["Rendez-vous", "Ressources", "Administration"]
       },
       {
         "tag": "Notariat",
         "title": "Gestion d'étude notariale",
-        "desc": "Suivi des dossiers et des pièces, avec le soin que demande une étude."
+        "desc": "Suivi des dossiers et des pièces, avec le soin que demande une étude.",
+        "points": ["Dossiers", "Pièces", "Suivi"]
       },
       {
         "tag": "Commerce",
         "title": "Gestion commerciale",
-        "desc": "Stocks, ventes et lecture de l'activité, pour une maison qui grandit."
+        "desc": "Stocks, ventes et lecture de l'activité, pour une maison qui grandit.",
+        "points": ["Stocks", "Ventes", "Activité"]
       },
       {
         "tag": "Optique",
         "title": "Gestion de magasin d'optique",
-        "desc": "Caisse, stock et ordonnances, réunis pour le comptoir d'une optique."
+        "desc": "Caisse, stock et ordonnances, réunis pour le comptoir d'une optique.",
+        "points": ["Caisse", "Stock", "Ordonnances"]
       },
       {
         "tag": "Audition",
         "title": "Gestion de centre auditif",
-        "desc": "Dossiers d'audiologie, suivis et planning, pensés pour le parcours patient."
+        "desc": "Dossiers d'audiologie, suivis et planning, pensés pour le parcours patient.",
+        "points": ["Audiologie", "Suivis", "Planning"]
       },
       {
         "tag": "Expertise",
         "title": "Gestion de cabinet d'expertise",
-        "desc": "Sinistres, pièces et rapports, pour avancer plus vite sur un dossier."
+        "desc": "Sinistres, pièces et rapports, pour avancer plus vite sur un dossier.",
+        "points": ["Sinistres", "Pièces", "Rapports"]
       },
       {
         "tag": "E-commerce",
         "title": "Site e-commerce",
-        "desc": "Une boutique en ligne nette, faite pour charger vite et mener à l'achat."
+        "desc": "Une boutique en ligne nette, faite pour charger vite et mener à l'achat.",
+        "points": ["Catalogue", "Commande", "Paiement"]
       },
       {
         "tag": "Sur mesure",
         "title": "Applications sur mesure",
-        "desc": "Quand aucun outil du marché ne colle : on part du problème, pas d'un modèle."
+        "desc": "Quand aucun outil du marché ne colle : on part du problème, pas d'un modèle.",
+        "points": ["Le métier", "L'interface", "L'évolution"]
       }
     ]
   },
