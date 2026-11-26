@@ -63,6 +63,44 @@ a {
   outline-offset: 3px;
 }
 
+.binary-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  padding-inline: 0.35rem;
+  pointer-events: none;
+  user-select: none;
+  color: rgba(22, 20, 18, 0.16);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.binary-col {
+  white-space: pre;
+  text-align: center;
+  animation: binary-fall var(--dur, 32s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes binary-fall {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
 .skip {
   position: absolute;
   left: 1rem;
@@ -867,7 +905,8 @@ a {
   .marquee-track,
   .work-card,
   .nav-panel,
-  .menu-btn span {
+  .menu-btn span,
+  .binary-col {
     animation: none;
     transition: none;
   }

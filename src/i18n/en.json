@@ -170,6 +170,12 @@
         "title": "E-commerce website",
         "desc": "A clean online shop, built to load quickly and lead to the purchase.",
         "points": ["Catalog", "Checkout", "Payment"]
+      },
+      {
+        "tag": "Custom",
+        "title": "Custom applications",
+        "desc": "When nothing on the shelf fits: we start from the problem, not from a template.",
+        "points": ["The trade", "The interface", "What changes"]
       }
     ]
   },

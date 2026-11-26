@@ -170,6 +170,12 @@
         "title": "Site e-commerce",
         "desc": "Une boutique en ligne nette, faite pour charger vite et mener à l'achat.",
         "points": ["Catalogue", "Commande", "Paiement"]
+      },
+      {
+        "tag": "Sur mesure",
+        "title": "Applications sur mesure",
+        "desc": "Quand aucun outil du marché ne colle : on part du problème, pas d'un modèle.",
+        "points": ["Le métier", "L'interface", "L'évolution"]
       }
     ]
   },

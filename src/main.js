@@ -211,9 +211,46 @@ function refreshCopy() {
   fillMarquee()
 }
 
+function mountBinaryField() {
+  const field = document.querySelector('.binary-bg')
+  if (!field) return
+
+  const line = 18
+
+  function build() {
+    const cols = Math.max(8, Math.ceil(window.innerWidth / 52))
+    const rows = Math.ceil(window.innerHeight / line) + 8
+    const fragment = document.createDocumentFragment()
+
+    for (let i = 0; i < cols; i += 1) {
+      const col = document.createElement('span')
+      col.className = 'binary-col'
+      let bits = ''
+      for (let r = 0; r < rows; r += 1) bits += `${Math.random() < 0.5 ? '0' : '1'}\n`
+      col.textContent = bits + bits
+      const duration = 16 + Math.random() * 38
+      col.style.setProperty('--dur', `${duration.toFixed(1)}s`)
+      col.style.setProperty('--delay', `${(-Math.random() * duration).toFixed(2)}s`)
+      col.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2)
+      if (Math.random() < 0.1) col.style.color = 'rgba(225, 6, 0, 0.28)'
+      fragment.appendChild(col)
+    }
+
+    field.replaceChildren(fragment)
+  }
+
+  build()
+  let timer = 0
+  window.addEventListener('resize', () => {
+    window.clearTimeout(timer)
+    timer = window.setTimeout(build, 160)
+  })
+}
+
 refreshCopy()
 onLocaleChange(refreshCopy)
 document.fonts?.ready.then(fillMarquee)
 if (marquee) new ResizeObserver(fillMarquee).observe(marquee)
+mountBinaryField()
 syncNavInert()
 spy(window.scrollY)
