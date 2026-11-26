@@ -369,7 +369,7 @@ a {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: ticker 38s linear infinite;
+  animation: ticker var(--marquee-duration, 38s) linear infinite;
 }
 
 .marquee:hover .marquee-track {
@@ -402,7 +402,7 @@ a {
 
 @keyframes ticker {
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc(var(--marquee-shift, 50%) * -1));
   }
 }
 

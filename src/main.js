@@ -176,7 +176,44 @@ if (reduceMotion) {
 }
 
 document.querySelector('#year').textContent = String(new Date().getFullYear())
-applyTranslations()
-onLocaleChange(applyTranslations)
+
+const marquee = document.querySelector('.marquee')
+const marqueeTrack = marquee?.querySelector('.marquee-track')
+
+function fillMarquee() {
+  const source = marqueeTrack?.querySelector('.marquee-group')
+  if (!source) return
+
+  const width = source.getBoundingClientRect().width
+  if (width < 1) return
+
+  const viewport = marquee.clientWidth
+  let copies = 1
+  while (width * copies < viewport + width) copies += 1
+
+  const key = `${Math.round(width)}:${copies}`
+  if (marqueeTrack.dataset.marqueeKey === key) return
+  marqueeTrack.dataset.marqueeKey = key
+
+  marqueeTrack.querySelectorAll('.marquee-group:not(:first-child)').forEach((node) => node.remove())
+  for (let i = 1; i < copies; i += 1) {
+    const clone = source.cloneNode(true)
+    clone.setAttribute('aria-hidden', 'true')
+    marqueeTrack.appendChild(clone)
+  }
+
+  marqueeTrack.style.setProperty('--marquee-shift', `${width}px`)
+  marqueeTrack.style.setProperty('--marquee-duration', `${Math.max(16, width / 42)}s`)
+}
+
+function refreshCopy() {
+  applyTranslations()
+  fillMarquee()
+}
+
+refreshCopy()
+onLocaleChange(refreshCopy)
+document.fonts?.ready.then(fillMarquee)
+if (marquee) new ResizeObserver(fillMarquee).observe(marquee)
 syncNavInert()
 spy(window.scrollY)
