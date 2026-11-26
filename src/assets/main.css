@@ -329,11 +329,6 @@ a {
   border-color: var(--accent);
 }
 
-.btn-ghost:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 .hero-badge {
   justify-self: start;
   width: min(220px, 62vw);
