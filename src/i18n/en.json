@@ -1,14 +1,14 @@
 {
   "meta": {
     "title": "getwyn — Get what you need",
-    "description": "A development studio. Web, mobile, and desktop software for practices, clinics, offices, and shops."
+    "description": "A development company. Web, mobile, and desktop software for practices, clinics, offices, and shops."
   },
   "nav": {
     "label": "Primary",
     "skip": "Skip to content",
     "menu": "Open menu",
     "close": "Close menu",
-    "studio": "Studio",
+    "studio": "Company",
     "services": "Services",
     "method": "Method",
     "work": "Work",
@@ -49,7 +49,7 @@
     "Custom software"
   ],
   "about": {
-    "title": "The studio",
+    "title": "The company",
     "p1": "We work with people who have a waiting room, a stack of files, and no time for software that misses the point. What we ship has to be {clair} and {solide}.",
     "p1_highlights": {
       "clair": "clear",

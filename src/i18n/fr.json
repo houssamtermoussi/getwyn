@@ -1,14 +1,14 @@
 {
   "meta": {
     "title": "getwyn — Obtenez ce dont vous avez besoin",
-    "description": "Studio de développement. Logiciels web, mobiles et de bureau pour les cabinets, cliniques, études et commerces."
+    "description": "Société de développement. Logiciels web, mobiles et de bureau pour les cabinets, cliniques, études et commerces."
   },
   "nav": {
     "label": "Navigation principale",
     "skip": "Aller au contenu",
     "menu": "Ouvrir le menu",
     "close": "Fermer le menu",
-    "studio": "Studio",
+    "studio": "Société",
     "services": "Services",
     "method": "Méthode",
     "work": "Travaux",
@@ -49,7 +49,7 @@
     "Sur mesure"
   ],
   "about": {
-    "title": "Le studio",
+    "title": "La société",
     "p1": "On travaille avec des gens qui ont une file d'attente, des dossiers, et peu de patience pour un logiciel à côté de la plaque. Ce qu'on livre doit être {clair} et {solide}.",
     "p1_highlights": {
       "clair": "clair",
