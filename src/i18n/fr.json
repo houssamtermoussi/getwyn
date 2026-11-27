@@ -10,7 +10,7 @@
     "close": "Fermer le menu",
     "studio": "Société",
     "services": "Services",
-    "method": "Méthode",
+    "method": "Processus",
     "work": "Travaux",
     "contact": "Contact",
     "lang": "Langue"
@@ -89,7 +89,7 @@
     ]
   },
   "process": {
-    "kicker": "Méthode",
+    "kicker": "Processus",
     "title": "Comment un projet avance.",
     "steps": [
       {

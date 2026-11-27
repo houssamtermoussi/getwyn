@@ -71,6 +71,114 @@ function syncNavInert() {
   nav.toggleAttribute('inert', closedOnMobile)
 }
 
+const methodSteps = document.querySelector('.steps')
+const methodItems = methodSteps ? [...methodSteps.querySelectorAll('.step')] : []
+const methodWide = window.matchMedia('(min-width: 960px)')
+let methodValue = 0
+let methodGoal = 0
+let methodFrame = 0
+let methodReady = false
+let methodPlayed = false
+let methodObserver = null
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value))
+}
+
+function easeInOut(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2
+}
+
+function fromProgress(progress) {
+  const last = methodItems.length - 1
+  if (last < 1) return methodItems.map(() => 1)
+  return methodItems.map((_, index) => (
+    index >= last ? 0 : clamp((progress - index / last) * last, 0, 1)
+  ))
+}
+
+function readMobileProgress() {
+  const last = methodItems.length - 1
+  const trigger = window.innerHeight * 0.64
+  for (let index = 0; index < last; index += 1) {
+    const dot = methodItems[index].querySelector('.step-dot')
+    const next = methodItems[index + 1].querySelector('.step-dot')
+    const y = dot.getBoundingClientRect().top + dot.offsetHeight / 2
+    const nextY = next.getBoundingClientRect().top + next.offsetHeight / 2
+    const seg = clamp((trigger - y) / Math.max(1, nextY - y), 0, 1)
+    if (seg < 0.999) return (index + seg) / last
+  }
+  return 1
+}
+
+function paintMethod(progress) {
+  const segs = fromProgress(progress)
+  const last = methodItems.length - 1
+  const complete = progress >= 0.985
+  methodItems.forEach((step, index) => {
+    const seg = index >= last ? 0 : segs[index]
+    step.style.setProperty('--seg', seg.toFixed(4))
+    const reached = index === 0 ? progress > 0.02 : segs[index - 1] >= 0.9
+    step.classList.toggle('is-on', reached)
+    step.classList.toggle('is-current', !complete && index < last && seg > 0.02 && seg < 0.985)
+  })
+  methodSteps.classList.toggle('is-complete', complete)
+}
+
+function tickMethod() {
+  const diff = methodGoal - methodValue
+  if (Math.abs(diff) < 0.003) methodValue = methodGoal
+  else methodValue += Math.sign(diff) * Math.min(Math.abs(diff), 0.02)
+  paintMethod(methodValue)
+  methodFrame = methodValue === methodGoal ? 0 : requestAnimationFrame(tickMethod)
+}
+
+function playMethod() {
+  if (methodPlayed || !methodWide.matches) return
+  methodPlayed = true
+  methodObserver?.disconnect()
+  const start = performance.now()
+  const duration = 2600
+  const frame = (now) => {
+    if (!methodWide.matches) {
+      methodPlayed = false
+      return
+    }
+    const t = clamp((now - start) / duration, 0, 1)
+    paintMethod(easeInOut(t))
+    if (t < 1) requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+}
+
+function armMethod() {
+  if (!methodSteps || reduceMotion || !methodWide.matches || methodPlayed) return
+  const rect = methodSteps.getBoundingClientRect()
+  const visible = rect.top < window.innerHeight * 0.82 && rect.bottom > 64
+  if (visible) {
+    playMethod()
+    return
+  }
+  if (!methodObserver) {
+    methodObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) playMethod()
+    }, { threshold: 0.3, rootMargin: '0px 0px -8% 0px' })
+    methodObserver.observe(methodSteps)
+  }
+}
+
+function syncMethod() {
+  if (!methodSteps || reduceMotion || methodWide.matches) return
+  methodGoal = readMobileProgress()
+  if (!methodReady) {
+    methodValue = methodGoal
+    paintMethod(methodValue)
+    methodReady = true
+    return
+  }
+  if (!methodFrame) methodFrame = requestAnimationFrame(tickMethod)
+}
+
 let lenis = null
 
 if (!reduceMotion) {
@@ -82,6 +190,7 @@ if (!reduceMotion) {
   lenis.on('scroll', ({ scroll }) => {
     header.classList.toggle('is-scrolled', scroll > 8)
     spy(scroll)
+    syncMethod()
   })
 
   const raf = (time) => {
@@ -93,6 +202,7 @@ if (!reduceMotion) {
   window.addEventListener('scroll', () => {
     header.classList.toggle('is-scrolled', window.scrollY > 8)
     spy(window.scrollY)
+    syncMethod()
   }, { passive: true })
 }
 
@@ -253,3 +363,23 @@ if (marquee) new ResizeObserver(fillMarquee).observe(marquee)
 mountBinaryField()
 syncNavInert()
 spy(window.scrollY)
+if (reduceMotion) {
+  methodItems.forEach((step) => {
+    step.style.setProperty('--seg', '1')
+    step.classList.add('is-on')
+  })
+} else {
+  armMethod()
+  syncMethod()
+  const onMethodLayout = () => {
+    if (methodWide.matches) {
+      if (methodPlayed) paintMethod(1)
+      else armMethod()
+    } else {
+      methodReady = false
+      syncMethod()
+    }
+  }
+  window.addEventListener('resize', onMethodLayout, { passive: true })
+  methodWide.addEventListener('change', onMethodLayout)
+}
