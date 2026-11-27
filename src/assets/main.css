@@ -153,6 +153,10 @@ main {
   padding: 5.5rem 0;
 }
 
+#studio {
+  padding-top: 9.5rem;
+}
+
 .section-head {
   display: flex;
   flex-direction: column;
