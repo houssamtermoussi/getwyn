@@ -663,7 +663,7 @@ main {
 .contact {
   background: #100f0e;
   color: #f4f0e8;
-  padding: 5.5rem 0 2.4rem;
+  padding: 2.25rem 0 1.1rem;
 }
 
 .contact-grid {
@@ -699,6 +699,10 @@ main {
   text-decoration: none;
 }
 
+.contact-links a:first-child {
+  border-top: none;
+}
+
 .contact-links a:last-child {
   border-bottom: 1px solid rgba(244, 240, 232, 0.16);
 }
@@ -724,8 +728,8 @@ main {
 }
 
 .site-footer {
-  margin-top: 3.5rem;
-  padding-top: 1.4rem;
+  margin-top: 1.6rem;
+  padding-top: 1rem;
   border-top: 1px solid rgba(244, 240, 232, 0.16);
 }
 
