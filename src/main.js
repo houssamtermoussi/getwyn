@@ -1,4 +1,3 @@
-import './assets/main.css'
 import Lenis from 'lenis'
 
 import { i18n, onLocaleChange, setLocale, t } from './i18n.js'
