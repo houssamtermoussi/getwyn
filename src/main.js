@@ -9,6 +9,179 @@ const nav = document.querySelector('#site-nav')
 const header = document.querySelector('.site-header')
 const mobileQuery = window.matchMedia('(max-width: 799px)')
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const intro = document.querySelector('#intro')
+const INTRO_WORDS = ['Get', 'What', 'Your', 'Need']
+const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)'
+const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'
+
+function wait(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms))
+}
+
+function buildIntro(phrase) {
+  const parts = { words: [], keep: [], drop: [], initials: [], gaps: [] }
+  INTRO_WORDS.forEach((word, w) => {
+    if (w > 0) {
+      const gap = document.createElement('span')
+      gap.className = 'intro-gap'
+      phrase.append(gap)
+      parts.gaps.push(gap)
+    }
+    const wordEl = document.createElement('span')
+    wordEl.className = 'intro-word'
+    const inner = document.createElement('span')
+    inner.className = 'intro-word-inner'
+    ;[...word].forEach((letter, i) => {
+      const char = document.createElement('span')
+      char.className = 'intro-char'
+      if (i === 0) {
+        const up = document.createElement('span')
+        up.className = 'intro-up'
+        up.textContent = letter
+        const low = document.createElement('span')
+        low.className = 'intro-low'
+        low.textContent = letter.toLowerCase()
+        char.append(up, low)
+        parts.initials.push(char)
+      } else {
+        char.textContent = letter
+      }
+      ;(w === 0 || i === 0 ? parts.keep : parts.drop).push(char)
+      inner.append(char)
+    })
+    wordEl.append(inner)
+    phrase.append(wordEl)
+    parts.words.push(wordEl)
+  })
+  return parts
+}
+
+async function playIntro() {
+  if (!intro || reduceMotion || !intro.animate) {
+    document.body.classList.remove('is-intro')
+    intro?.remove()
+    return
+  }
+
+  const phrase = intro.querySelector('.intro-phrase')
+  const bg = intro.querySelector('.intro-bg')
+  const brand = document.querySelector('.brand span')
+  const { words, keep, drop, initials, gaps } = buildIntro(phrase)
+  const css = getComputedStyle(document.documentElement)
+  const ink = css.getPropertyValue('--ink').trim()
+  const accent = css.getPropertyValue('--accent').trim()
+  const muted = css.getPropertyValue('--muted').trim()
+
+  let rate = 1
+  const running = new Set()
+  const play = (el, frames, options) => {
+    const anim = el.animate(frames, { fill: 'both', ...options })
+    anim.playbackRate = rate
+    running.add(anim)
+    anim.finished.finally(() => running.delete(anim)).catch(() => {})
+    return anim
+  }
+  const hold = (ms) => play(intro, [], { duration: ms }).finished
+
+  const skip = () => {
+    rate = 7
+    running.forEach((anim) => anim.updatePlaybackRate(rate))
+  }
+  const onKey = (event) => {
+    if (['Escape', 'Enter', ' '].includes(event.key)) skip()
+  }
+  intro.addEventListener('click', skip)
+  window.addEventListener('keydown', onKey)
+  lenis?.stop()
+
+  await Promise.race([
+    document.fonts?.load(`400 1em ${css.getPropertyValue('--serif')}`) ?? Promise.resolve(),
+    wait(1500),
+  ]).catch(() => {})
+
+  const inners = words.map((word) => word.firstElementChild)
+  const reveal = inners.map((inner, i) => play(inner, [
+    { transform: 'translateY(110%)' },
+    { transform: 'translateY(0)' },
+  ], { duration: 1000, delay: 120 + i * 110, easing: EASE_OUT }))
+  await reveal.at(-1).finished
+  words.forEach((word) => { word.style.overflow = 'visible' })
+  await hold(260)
+
+  keep.forEach((char, i) => {
+    play(char, [{ color: ink }, { color: accent }], { duration: 480, delay: i * 45, easing: 'ease-out' })
+  })
+  drop.forEach((char, i) => {
+    play(char, [{ color: ink }, { color: muted, opacity: 0.32 }], { duration: 480, delay: i * 25, easing: 'ease-out' })
+  })
+  await hold(780)
+
+  const dropWidths = drop.map((char) => char.getBoundingClientRect().width)
+  const gapWidths = gaps.map((gap) => gap.getBoundingClientRect().width)
+  const collapse = drop.map((char, i) => play(char, [
+    { width: `${dropWidths[i]}px`, color: muted, opacity: 0.32, filter: 'blur(0px)', transform: 'translateY(0)' },
+    { width: '0px', color: muted, opacity: 0, filter: 'blur(8px)', transform: 'translateY(0.18em)' },
+  ], { duration: 820, delay: (i % 3) * 40, easing: EASE_IN_OUT }))
+  gaps.forEach((gap, i) => {
+    const timing = i === 0 ? { duration: 520, delay: 360 } : { duration: 820, delay: 60 }
+    play(gap, [{ width: `${gapWidths[i]}px` }, { width: '0px' }], { ...timing, easing: EASE_IN_OUT })
+  })
+  await hold(560)
+
+  initials.forEach((char, i) => {
+    const up = char.querySelector('.intro-up')
+    const low = char.querySelector('.intro-low')
+    const upWidth = up.getBoundingClientRect().width
+    const lowWidth = low.getBoundingClientRect().width
+    const opts = { duration: 620, delay: i * 50, easing: EASE_IN_OUT }
+    play(char, [{ width: `${upWidth}px` }, { width: `${lowWidth}px` }], opts)
+    play(up, [
+      { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
+      { opacity: 0, transform: 'translateY(-0.14em)', filter: 'blur(4px)' },
+    ], opts)
+    play(low, [
+      { opacity: 0, transform: 'translateY(0.14em)', filter: 'blur(4px)' },
+      { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
+    ], opts)
+  })
+  await Promise.all(collapse.map((anim) => anim.finished))
+  await hold(420)
+
+  keep.forEach((char, i) => {
+    play(char, [{ color: accent }, { color: ink }], { duration: 520, delay: i * 35, easing: 'ease-out' })
+  })
+  await hold(560)
+
+  const from = phrase.getBoundingClientRect()
+  const to = brand?.getBoundingClientRect()
+  const flight = to && to.width > 0
+    ? (() => {
+        const scale = to.width / from.width
+        const dx = to.left - from.left
+        const dy = to.top + to.height / 2 - (from.top + (from.height / 2) * scale)
+        return play(phrase, [
+          { transform: 'translate(0, 0) scale(1)' },
+          { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
+        ], { duration: 1050, easing: 'cubic-bezier(0.76, 0, 0.24, 1)' })
+      })()
+    : play(phrase, [{ opacity: 1 }, { opacity: 0 }], { duration: 500 })
+
+  play(bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 760, delay: 260, easing: 'ease-in-out' })
+  document.body.classList.add('is-intro-out')
+  document.body.classList.remove('is-intro')
+  window.setTimeout(revealHero, 320 / rate)
+
+  await flight.finished
+  intro.removeEventListener('click', skip)
+  window.removeEventListener('keydown', onKey)
+  document.body.classList.remove('is-intro-out')
+  intro.remove()
+  lenis?.start()
+}
+
+function revealHero() {
+  document.querySelectorAll('.hero .rise').forEach((node) => node.classList.add('is-in'))
+}
 
 function renderHighlights(text, highlights) {
   let result = text
@@ -278,9 +451,8 @@ if (reduceMotion) {
     },
     { threshold: 0.18, rootMargin: '0px 0px -8% 0px' },
   )
-  rises.forEach((node) => io.observe(node))
-  requestAnimationFrame(() => {
-    document.querySelectorAll('.hero .rise').forEach((node) => node.classList.add('is-in'))
+  rises.forEach((node) => {
+    if (!node.closest('.hero')) io.observe(node)
   })
 }
 
@@ -363,12 +535,16 @@ if (marquee) new ResizeObserver(fillMarquee).observe(marquee)
 mountBinaryField()
 syncNavInert()
 spy(window.scrollY)
-if (reduceMotion) {
-  methodItems.forEach((step) => {
-    step.style.setProperty('--seg', '1')
-    step.classList.add('is-on')
-  })
-} else {
+
+playIntro().then(() => {
+  if (!reduceMotion) revealHero()
+  if (reduceMotion) {
+    methodItems.forEach((step) => {
+      step.style.setProperty('--seg', '1')
+      step.classList.add('is-on')
+    })
+    return
+  }
   armMethod()
   syncMethod()
   const onMethodLayout = () => {
@@ -382,4 +558,4 @@ if (reduceMotion) {
   }
   window.addEventListener('resize', onMethodLayout, { passive: true })
   methodWide.addEventListener('change', onMethodLayout)
-}
+})

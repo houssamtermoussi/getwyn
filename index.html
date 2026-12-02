@@ -27,6 +27,18 @@
     <title>getwyn — Obtenez ce dont vous avez besoin</title>
   </head>
   <body>
+    <div class="intro" id="intro" aria-hidden="true">
+      <div class="intro-bg"></div>
+      <p class="intro-phrase"></p>
+    </div>
+    <script>
+      (() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        document.body.classList.add('is-intro')
+        document.getElementById('intro')?.classList.add('is-active')
+      })()
+    </script>
+
     <div class="binary-bg" aria-hidden="true"></div>
     <a class="skip" href="#studio" data-i18n="nav.skip">Aller au contenu</a>
 

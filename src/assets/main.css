@@ -101,6 +101,118 @@ main {
   z-index: 1;
 }
 
+.js body.is-intro {
+  overflow: hidden;
+}
+
+.js body.is-intro .site-header,
+.js body.is-intro #site-nav,
+.js body.is-intro main,
+.js body.is-intro .binary-bg,
+.js body.is-intro .skip {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro {
+  display: none;
+}
+
+.js .intro.is-active {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255, 255, 255, 0.6), transparent 72%),
+    var(--paper);
+}
+
+.intro-phrase {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-size: min(5.6rem, 11.5vw);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.intro-word {
+  display: inline-flex;
+  overflow: clip;
+  padding-block: 0.1em 0.24em;
+  margin-block: -0.1em -0.24em;
+}
+
+.intro-word-inner {
+  display: inline-flex;
+  transform: translateY(110%);
+}
+
+.intro-gap {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.intro-char {
+  position: relative;
+  display: inline-block;
+}
+
+.intro-low {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+}
+
+body.is-intro-out :is(.site-header, #site-nav, main, .binary-bg) {
+  animation: intro-site-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body.is-intro-out .brand span {
+  opacity: 0;
+}
+
+@keyframes intro-site-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js body.is-intro .site-header,
+  .js body.is-intro #site-nav,
+  .js body.is-intro main,
+  .js body.is-intro .binary-bg,
+  .js body.is-intro .skip {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .js .intro.is-active {
+    display: none;
+  }
+}
+
 .skip {
   position: absolute;
   left: 1rem;
