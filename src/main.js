@@ -10,7 +10,7 @@ const header = document.querySelector('.site-header')
 const mobileQuery = window.matchMedia('(max-width: 799px)')
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const intro = document.querySelector('#intro')
-const INTRO_WORDS = ['Get', 'What', 'Your', 'Need']
+const INTRO_WORDS = ['get', 'what', 'your', 'need']
 const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)'
 const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'
 
@@ -19,7 +19,7 @@ function wait(ms) {
 }
 
 function buildIntro(phrase) {
-  const parts = { words: [], keep: [], drop: [], initials: [], gaps: [] }
+  const parts = { words: [], keep: [], drop: [], gaps: [] }
   INTRO_WORDS.forEach((word, w) => {
     if (w > 0) {
       const gap = document.createElement('span')
@@ -34,18 +34,7 @@ function buildIntro(phrase) {
     ;[...word].forEach((letter, i) => {
       const char = document.createElement('span')
       char.className = 'intro-char'
-      if (i === 0) {
-        const up = document.createElement('span')
-        up.className = 'intro-up'
-        up.textContent = letter
-        const low = document.createElement('span')
-        low.className = 'intro-low'
-        low.textContent = letter.toLowerCase()
-        char.append(up, low)
-        parts.initials.push(char)
-      } else {
-        char.textContent = letter
-      }
+      char.textContent = letter
       ;(w === 0 || i === 0 ? parts.keep : parts.drop).push(char)
       inner.append(char)
     })
@@ -66,7 +55,7 @@ async function playIntro() {
   const phrase = intro.querySelector('.intro-phrase')
   const bg = intro.querySelector('.intro-bg')
   const brand = document.querySelector('.brand span')
-  const { words, keep, drop, initials, gaps } = buildIntro(phrase)
+  const { words, keep, drop, gaps } = buildIntro(phrase)
   const css = getComputedStyle(document.documentElement)
   const ink = css.getPropertyValue('--ink').trim()
   const accent = css.getPropertyValue('--accent').trim()
@@ -125,24 +114,6 @@ async function playIntro() {
   gaps.forEach((gap, i) => {
     const timing = i === 0 ? { duration: 520, delay: 360 } : { duration: 820, delay: 60 }
     play(gap, [{ width: `${gapWidths[i]}px` }, { width: '0px' }], { ...timing, easing: EASE_IN_OUT })
-  })
-  await hold(560)
-
-  initials.forEach((char, i) => {
-    const up = char.querySelector('.intro-up')
-    const low = char.querySelector('.intro-low')
-    const upWidth = up.getBoundingClientRect().width
-    const lowWidth = low.getBoundingClientRect().width
-    const opts = { duration: 620, delay: i * 50, easing: EASE_IN_OUT }
-    play(char, [{ width: `${upWidth}px` }, { width: `${lowWidth}px` }], opts)
-    play(up, [
-      { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
-      { opacity: 0, transform: 'translateY(-0.14em)', filter: 'blur(4px)' },
-    ], opts)
-    play(low, [
-      { opacity: 0, transform: 'translateY(0.14em)', filter: 'blur(4px)' },
-      { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
-    ], opts)
   })
   await Promise.all(collapse.map((anim) => anim.finished))
   await hold(420)
